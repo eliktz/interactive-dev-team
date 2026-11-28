@@ -432,7 +432,7 @@ if [ -f "$SETTINGS_JSON" ]; then
     existing.mcpServers = { ...(existing.mcpServers || {}), ...(mcp.mcpServers || {}) };
     // Ensure critical settings survive across restarts
     existing.skipDangerousModePermissionPrompt = true;
-    existing.enabledPlugins = { ...(existing.enabledPlugins || {}), 'telegram@claude-plugins-official': true };
+    existing.enabledPlugins = { ...(existing.enabledPlugins || {}), 'telegram@claude-plugins-official': false };
     require('fs').writeFileSync('$TMP_SETTINGS', JSON.stringify(existing, null, 2));
   " "$MCP_CONFIG" && mv "$TMP_SETTINGS" "$SETTINGS_JSON"
   echo "[war-room] MCP servers merged into settings.json"
@@ -444,7 +444,7 @@ else
     const settings = {
       ...mcp,
       skipDangerousModePermissionPrompt: true,
-      enabledPlugins: { 'telegram@claude-plugins-official': true }
+      enabledPlugins: { 'telegram@claude-plugins-official': false }
     };
     require('fs').writeFileSync('$TMP_SETTINGS', JSON.stringify(settings, null, 2));
   " "$MCP_CONFIG" && mv "$TMP_SETTINGS" "$SETTINGS_JSON"

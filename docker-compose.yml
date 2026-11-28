@@ -218,7 +218,7 @@ services:
       resources:
         limits:
           cpus: "${PLAYWRIGHT_CPUS:-1}"
-          memory: ${PLAYWRIGHT_MEM:-768m}
+          memory: ${PLAYWRIGHT_MEM:-1536m}
 
   warroom2:
     # No fixed container name: compose derives <project>-warroom2-1 per squad.

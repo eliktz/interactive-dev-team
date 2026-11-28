@@ -94,7 +94,7 @@ RUN chmod +x /workspace/launch.sh /workspace/scripts/*.sh
 # fork; the slack entry stays inert until that fork's marketplace is installed.
 # NEVER use --dangerously-load-development-channels instead (crash-loops claude).
 RUN mkdir -p /etc/claude-code && \
-    printf '{ "allowedChannelPlugins": [\n    { "marketplace": "claude-plugins-official", "plugin": "telegram" },\n    { "marketplace": "tlk-local", "plugin": "slack-channel" } ] }\n' \
+    printf '{ "channelsEnabled": true,\n "allowedChannelPlugins": [\n    { "marketplace": "claude-plugins-official", "plugin": "telegram" },\n    { "marketplace": "tlk-local", "plugin": "slack-channel" } ] }\n' \
       > /etc/claude-code/managed-settings.json
 
 # --- switch to non-root user ---

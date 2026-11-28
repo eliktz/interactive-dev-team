@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import asyncio
 import logging
 import os
 import time
@@ -92,6 +93,7 @@ async def send_message(
         # ``Enter`` key event fires submission when requested. This bypasses
         # the PTY entirely — clean and parallel-safe vs. any open WS.
         target = agent.tmux_target or ""
+        await asyncio.sleep(0.6)
         await docker_client.exec_text_async(
             agent.container, "tmux", "send-keys", "-t", target, "-l", body.text,
             timeout=5.0,
